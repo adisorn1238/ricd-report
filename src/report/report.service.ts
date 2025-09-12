@@ -27,6 +27,20 @@ export class ReportService {
     return _Result
   }
 
+  //Nursing Record
+  async reportNursing(body: ReportTestingDto) {
+    if (body == null) throw new HttpException(`ERROR: [ NO DATA ]`, HttpStatus.NOT_FOUND)
+    const _Result = await this.GennarateReport(body, "nursing")
+    return _Result
+  }
+
+  //Docter Record
+  async reportDocter(body: ReportTestingDto) {
+    if (body == null) throw new HttpException(`ERROR: [ NO DATA ]`, HttpStatus.NOT_FOUND)
+    const _Result = await this.GennarateReport(body, "docter")
+    return _Result
+  }
+
   GennarateReport = async (body: any, file: string) => {
     const options = { format: 'A4', margin: { top: 10, left: 10, right: 10, bottom: 10 } }
     const htmlContent = await ejs.renderFile(`public/reports/pdf/${file}.ejs`, { data: body }, { async: true })

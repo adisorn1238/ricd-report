@@ -16,4 +16,22 @@ export class ReportController {
     const Result = await this.reportService.reportTesting(body);
     res.status(HttpStatus.OK).send(Result)
   }
+
+  //Nursing Record
+  @Header('Content-Type', 'application/pdf')
+  @Header('Content-Disposition', 'attachment')
+  @Post('nursing')
+  async reportNursing(@Body() body: ReportTestingDto, @Res() res: Response) {
+    const Result = await this.reportService.reportNursing(body);
+    res.status(HttpStatus.OK).send(Result)
+  }
+
+  //Docter Record
+  @Header('Content-Type', 'application/pdf')
+  @Header('Content-Disposition', 'attachment')
+  @Post('docter')
+  async reportDocter(@Body() body: ReportTestingDto, @Res() res: Response) {
+    const Result = await this.reportService.reportDocter(body);
+    res.status(HttpStatus.OK).send(Result)
+  }
 }

@@ -6,4 +6,3 @@ export class ReportTestingDto {
     detail: string
     username: string
 }
-
