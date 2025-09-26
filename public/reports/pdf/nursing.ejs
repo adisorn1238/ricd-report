@@ -14,31 +14,657 @@
     <div style="font-family: 'TH SarabunPSK', sans-serif !important; position: relative;">
         <img src="https://chomphunutdocumentary.wordpress.com/wp-content/uploads/2018/11/e0b884e0b8a3e0b8b8e0b891e0b89ee0b988e0b8b2e0b8abe0b98c-e0b8a3e0b8b2e0b88ae0b881e0b8b2e0b8a3e0b983e0b899e0b89be0b8a3e0b8b0e0b980e0b897.png" alt="" width="60px" style="position: absolute; top: 0; left: 0;" />
         <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding-top: 30px;">
-            <div class="w-full text-center font-bold text-4xl">แบบบันทึกข้อความ</div>
+            <div class="w-full text-center font-bold text-lg">แบบบันทึกเวชรเบียนผู้ป่วยนอก ครั้งรอง (สำหรับพยาบาล)</div>
             <div class="grid w-full mt-3 text-lg">
-                <div class="col-7"><b>ส่วนราชการ</b>
-                    <%= data.title %>
+
+                <!-- ข้อมูลผู้ป่วย -->
+                <div class="col-12 font-bold">
+                    ข้อมูลผู้ป่วย
+                    <div style="border-bottom: 0.5px solid black; flex-grow: 1;"></div>
                 </div>
-                <div class="col-5"><b>โทร.</b> </div>
-                <div class="col-7"><b>ที่</b>
-                    <%= data.number %>
-                </div>
-                <div class="col-5"><b>วันที่</b>
+                <div class="col-4"><b>วันที่รับบริการ</b>
                     <%= data.date %>
                 </div>
-                <div class="col-12"><b>เรื่อง</b>
-                    <%= data.subject %>
+                <div class="col-3"><b>ชื่อ-สกุล</b>
+                    <%= data.name %>
                 </div>
-                <div class="col-12 mb-5">
-                    <%- data.detail %>
+                <div class="col-3"><b>อายุ</b>
+                    <%= data.age %>
                 </div>
-                <div class="col-12 flex justify-content-end">
-                    <div class="w-20rem text-center">
-                        <div>........................................................</div>
-                        <div class="mt-2">( <%= data.username %> )</div>
+                <div class="col-2"><b>HN</b>
+                    <%= data.HN %>
+                </div>
+
+                <!-- การคัดกรองผู้ป่วย -->
+                <div class="col-12">
+                    <b>การคัดกรองผู้ป่วย</b>
+                    <div style="border-bottom: 0.5px solid black; flex-grow: 1;"></div>
+                </div>
+
+                <!-- การมาตามนัด -->
+                <div class="col-12 flex mt-2">
+                    <div style="width: 95px">การมาตามนัด : </div>
+                    <div class="flex items-center" style="width: calc(100% - 95px);">
+                        <label class="flex items-center" style="margin-right: 48px">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 8px" <%= data.dating_history === '1' ? 'checked' : '' %>>
+                            <span>มาตามนัด</span>
+                        </label>
+                        <label class="flex items-center" style="margin-right: 48px">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 8px" <%= data.dating_history === '2' ? 'checked' : '' %>>
+                            <span>ผิดนัด</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; flex-grow: 1; margin-top: 12px;">
+                            <%= data.dating_comment %>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ความเสี่ยงทางคลินิก -->
+                <div class="col-12 flex">
+                    <div style="width: 125px">ความเสี่ยงทางคลินิก : </div>
+                    <div class="flex items-center">
+                        <label class="flex items-center" style="margin-right: 48px">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 8px" <%= data.risk_history === '1' ? 'checked' : '' %>>
+                            <span>ไม่มี</span>
+                        </label>
+                        <label class="flex items-center" style="margin-right: 48px">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 8px" <%= data.risk_history === '2' ? 'checked' : '' %>>
+                            <span>มี</span>
+                        </label>
+                        <span class="flex-1 border-b border-black"></span>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="flex" style="gap: 12pt">
+                        <label class="flex items-center ml-2 gap-1">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.risk_yes === '1' ? 'checked' : '' %>>
+                            <span>เสี่ยงหาย</span>
+                        </label>
+                        <label class="flex items-center gap-1">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.risk_yes2 === '1' ? 'checked' : '' %>>
+                            <span>เสี่ยงอุบัติเหตุ</span>
+                        </label>
+                        <label class="flex items-center gap-1">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.risk_yes3 === '1' ? 'checked' : '' %>>
+                            <span>เสี่ยงก้าวร้าว</span>
+                        </label>
+                        <div class="flex items-center">
+                            <label class="flex items-center gap-1 mr-2">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.risk_yes4 === '1' ? 'checked' : '' %>>
+                                <span>เสี่ยงชัก/ครั้งสุดท้าย</span>
+                            </label>
+                            <div style="border-bottom: 0.3pt solid black; flex-grow: 1; width: 100px; margin-top: 4px">
+                                <%= data.risk_epilepsy_comment %>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <label class="flex items-center gap-1 mr-2">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.risk_yes5 === '1' ? 'checked' : '' %>>
+                                <span>เสี่ยง IC</span>
+                            </label>
+                            <div style="border-bottom: 0.3pt solid black; flex-grow: 1; width: 120px; margin-top: 4px">
+                                <%= data.risk_ic_comment %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- แบบคัดกรองทั่วไป -->
+                <div class="col-12">
+                    <b>แบบคัดกรองทั่วไป</b>
+                    <div style="border-bottom: 0.3pt solid black; flex-grow: 1;"></div>
+                    <div class="col-12 mt-2">
+                        <div class="flex items-center gap-3 ml-3 text-lg">
+                            <div class="flex items-center gap-1">
+                                <span>T</span>
+                                <div style="border-bottom: 0.3pt solid black; min-width: 40px; text-align: center;"><%= data.screen_t %></div>
+                                <span>°C</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span>PR</span>
+                                <div style="border-bottom: 0.3pt solid black; min-width: 40px; text-align: center;"><%= data.screen_pr %></div>
+                                <span>/min</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span>RR</span>
+                                <div style="border-bottom: 0.3pt solid black; min-width: 40px; text-align: center;"><%= data.screen_rr %></div>
+                                <span>/min</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span>BP</span>
+                                <div style="border-bottom: 0.3pt solid black; min-width: 50px; text-align: center;"><%= data.screen_bp %></div>
+                                <span>mmHg</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span>BW</span>
+                                <div style="border-bottom: 0.3pt solid black; min-width: 50px; text-align: center;"><%= data.screen_bw %></div>
+                                <span>kg</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <span>HT</span>
+                                <div style="border-bottom: 0.3pt solid black; min-width: 50px; text-align: center;"><%= data.screen_ht %></div>
+                                <span>cm</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center ml-3 gap-1">
+                            <span>OFC</span>
+                            <div style="border-bottom: 0.3pt solid black; min-width: 50px; text-align: center;"><%= data.screen_ofc %></div>
+                            <span>cm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- การคัดกรองด้านสุขภาพจิต -->
+                <div class="col-12">
+                    <b>การคัดกรองด้านสุขภาพจิต</b>
+                    <div style="border-bottom: 0.5px solid black; flex-grow: 1;"></div>
+                </div>
+                <div class="col-12 mt-2">
+                    <div class="flex items-start">
+                        <div style="width: 60px; margin-right: 4px;">ผู้ปกครอง : </div>
+                        <div class="flex flex-col items-center gap-2" style="margin-right: 12px;">
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.mental_2q === '1' ? 'checked' : '' %>>
+                                <span>2Q</span>
+                            </label>
+                            <div style="border-bottom: 0.3pt solid black; width: 60px; margin-top: 4px;"><%= data.mental_2q_txt %></div>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.mental_9q === '1' ? 'checked' : '' %>>
+                                <span>9Q</span>
+                            </label>
+                            <div style="border-bottom: 0.3pt solid black; width: 60px; margin-top: 4px;"><%= data.mental_9q_txt %></div>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.mental_8q === '1' ? 'checked' : '' %>>
+                                <span>8Q</span>
+                            </label>
+                            <div style="border-bottom: 0.3pt solid black; width: 60px; margin-top: 4px;"><%= data.mental_8q_txt %></div>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.mental_st5 === '1' ? 'checked' : '' %>>
+                                <span>ST5</span>
+                            </label>
+                            <div style="border-bottom: 0.3pt solid black; width: 60px; margin-top: 4px;"><%= data.mental_st5_txt %></div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div style="width: 60px; margin-right: 4px;">เด็ก : </div>
+                        <div class="flex flex-col items-center gap-2 " style="margin-right: 12px;">
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.mental_2q === '1' ? 'checked' : '' %>>
+                                <span>2Q</span>
+                            </label>
+                            <div style="border-bottom: 0.3pt solid black; width: 60px; margin-top: 4px;"><%= data.mental_2q_txt %></div>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.mental_9q === '1' ? 'checked' : '' %>>
+                                <span>9Q</span>
+                            </label>
+                            <div style="border-bottom: 0.3pt solid black; width: 60px; margin-top: 4px;"><%= data.mental_9q_txt %></div>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.mental_8q === '1' ? 'checked' : '' %>>
+                                <span>8Q</span>
+                            </label>
+                            <div style="border-bottom: 0.3pt solid black; width: 60px; margin-top: 4px;"><%= data.mental_8q_txt %></div>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.mental_st5 === '1' ? 'checked' : '' %>>
+                                <span>ST5</span>
+                            </label>
+                            <div style="border-bottom: 0.3pt solid black; width: 60px; margin-top: 4px; text-align: center;"><%= data.mental_st5_txt %></div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center mt-1 ml-2">
+                        <label class="flex items-center" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.mental_cdi === '1' ? 'checked' : '' %>>
+                            <span>CDI</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 250px; margin-top: 4px; text-align: center;"><%= data.mental_cdi_txt %></div>
+                        <label class="flex items-center ml-2" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.mental_smi === '1' ? 'checked' : '' %>>
+                            <span>SMI</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 250px; margin-top: 4px; text-align: center;"><%= data.mental_smi_txt %></div>
+                    </div>
+                    <div class="flex flex-col items-center mt-1 ml-2">
+                        <label class="flex items-center" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.mental_h === '1' ? 'checked' : '' %>>
+                            <span>HoNOSCA</span>
+                        </label>
+                        <label class="flex items-center ml-2" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.h_aggression === '1' ? 'checked' : '' %>>
+                            <span>1. Aggression</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 70px; margin-top: 4px; text-align: center;"><%= data.h_aggression_txt %></div>
+                        <label class="flex items-center ml-2" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.h_adhd === '1' ? 'checked' : '' %>>
+                            <span>2. ADHD</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 70px; margin-top: 4px; text-align: center;"><%= data.h_adhd_txt %></div>
+                        <label class="flex items-center ml-2" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.h_suicide === '1' ? 'checked' : '' %>>
+                            <span>3. Suicide</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 70px; margin-top: 4px; text-align: center;"><%= data.h_suicide_txt %></div>
+                        <label class="flex items-center ml-2" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.h_substance === '1' ? 'checked' : '' %>>
+                            <span>4. Substance</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 70px; margin-top: 4px; text-align: center;"><%= data.h_substance_txt %></div>
+                    </div>
+                    <div class="flex flex-col items-center mt-1 ml-2">
+                        <label class="flex items-center " style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.h_ld === '1' ? 'checked' : '' %>>
+                            <span>5. LD</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 60px; margin-top: 4px; text-align: center;"><%= data.h_ld_txt %></div>
+                        <label class="flex items-center ml-2" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.h_body === '1' ? 'checked' : '' %>>
+                            <span>6. Body</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 60px; margin-top: 4px; text-align: center;"><%= data.h_body_txt %></div>
+                        <label class="flex items-center ml-2" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.h_psychosis === '1' ? 'checked' : '' %>>
+                            <span>7. Psychosis</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 60px; margin-top: 4px; text-align: center;"><%= data.h_psychosis_txt %></div>
+                        <label class="flex items-center ml-2" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.h_non_organic === '1' ? 'checked' : '' %>>
+                            <span>8. Non Organic</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 60px; margin-top: 4px; text-align: center;"><%= data.h_non_organic_txt %></div>
+                        <label class="flex items-center ml-2" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.h_mood === '1' ? 'checked' : '' %>>
+                            <span>9. Mood</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 70px; margin-top: 4px; text-align: center;"><%= data.h_mood_txt %></div>
+                    </div>
+                    <div class="flex flex-col items-center mt-1 ml-2">
+                        <label class="flex items-center " style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.h_social === '1' ? 'checked' : '' %>>
+                            <span>10. Social</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 80px; margin-top: 4px; text-align: center;"><%= data.h_social_txt %></div>
+                        <label class="flex items-center ml-2" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.h_self_care === '1' ? 'checked' : '' %>>
+                            <span>11. Self Care</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 80px; margin-top: 4px; text-align: center;"><%= data.h_self_care_txt %></div>
+                        <label class="flex items-center ml-2" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.h_family === '1' ? 'checked' : '' %>>
+                            <span>12. Family</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 80px; margin-top: 4px; text-align: center;"><%= data.h_family_txt %></div>
+                        <label class="flex items-center ml-2" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.h_school === '1' ? 'checked' : '' %>>
+                            <span>13. School</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 80px; margin-top: 4px; text-align: center;"><%= data.h_school_txt %></div>
+                    </div>
+                    <div class="flex flex-col items-center mt-1 ml-2">
+                        <label class="flex items-center " style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.mental_other === '1' ? 'checked' : '' %>>
+                            <span>อื่นๆ</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 100% ; margin-top: 4px; text-align: center;"><%= data.mental_other_txt %></div>
+                    </div>
+                </div>
+
+                <!--ประวัติ-->
+                <div class="col-12 text-lg mt-2">
+                    <b>ประวัติ</b>
+                    <div style="border-bottom: 0.5px solid black; flex-grow: 1; "></div>
+                    <div class="flex items-start mt-2">
+                        <div style="width: 60px; margin-right: 4px;">Triage : </div>
+                        <div class="flex flex-col items-center gap-3" style="margin-right: 12px;">
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.triage === '1' ? 'checked' : '' %>>
+                                <span>Emergency</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.triage === '2' ? 'checked' : '' %>>
+                                <span>Urgency</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.triage === '3' ? 'checked' : '' %>>
+                                <span>Semi Urgency</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.triage === '4' ? 'checked' : '' %>>
+                                <span>Non Urgency</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div style="width: 100%; margin-right: 4px;">อาการสำคัญที/ปัญหาที่มาโรงพยาบาล : </div>
+                    <div style="width: 100%; margin-top: 4px; text-align: left;"><%= data.important_symptom %></div>
+                </div>
+                
+                <!--ฝั่งซ้าย -->
+                <div class="grid grid-cols-2 gap-4 text-lg">
+                    <div class="text-lg ml-3">
+                        <div class="flex items-start  ">
+                            <div style="width: 220px; margin-right: 4px;">ประวัติเจ็บป่วยช่วงก่อนมาโรงพยาบาลครั้งนี้ : </div>
+                            <div class="flex flex-col items-center gap-3" style="margin-right: 12px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.sickness_before === '1' ? 'checked' : '' %>>
+                                    <span>ไม่มี</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.sickness_before === '1' ? 'checked' : '' %>>
+                                    <span>มี</span>
+                                </label>
+                            </div>
+                            <div class="mt-5" style="margin-left: -100px; width: 90px; border-bottom: 1px solid black; margin-top: 4px;"><%= data.sickness_before_comment %></div>
+                        </div>
+                        <div class="flex items-start ">
+                            <div style="width: 65px; margin-right: 4px;">อาการทั่วไป : </div>
+                            <div class="flex flex-col items-center gap-3" style="margin-right: 12px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.general_symptoms === '1' ? 'checked' : '' %>>
+                                    <span>ดีขึ้น</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.general_symptoms === '1' ? 'checked' : '' %>>
+                                    <span>คงเดิม</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.general_symptoms === '1' ? 'checked' : '' %>>
+                                    <span>แย่ลง</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex items-start ">
+                            <div style="width: 65px; margin-right: 4px;">ผลข้างเคียง : </div>
+                            <div class="flex flex-col items-center gap-2" style="margin-right: 12px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.side_effect === '1' ? 'checked' : '' %>>
+                                    <span>ไม่มี</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.side_effect === '2' ? 'checked' : '' %>>
+                                    <span>มี</span>
+                                </label>
+                            </div>
+                            <div style="margin-left: 5px; width: 110px; border-bottom: 1px solid black; "><%= data.side_effect_comment %></div>
+                        </div>
+                        <div class="flex items-start mt-2">
+                            <div style="width: 120px; margin-right: 4px;">ประวัติผ่าตัด/อุบัติเหตุ : </div>
+                            <div class="flex flex-col items-center gap-3" style="margin-right: 12px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.accident_history === '1' ? 'checked' : '' %>>
+                                    <span>ไม่มี</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.accident_history === '2' ? 'checked' : '' %>>
+                                    <span>มี</span>
+                                </label>
+                            </div>
+                            <div class="mt-5" style="margin-left: -100px; width: 150px; border-bottom: 1px solid black; margin-top: 4px;"><%= data.accident_comment %></div>
+                        </div>
+                        <div class="flex items-start mt-2">
+                            <div style="width: 210px; margin-right: 4px;">ประวัติการใช้สารเสพติดในครอบครัว/เด็ก : </div>
+                            <div class="flex flex-col items-center gap-3" style="margin-right: 12px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.addictive_history === '2' ? 'checked' : '' %>>
+                                    <span>ไม่มี</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.addictive_history === '1' ? 'checked' : '' %>>
+                                    <span>มี</span>
+                                </label>
+                            </div>
+                            <div class="mt-5" style="margin-left: -100px; width: 90px; border-bottom: 1px solid black; margin-top: 4px;"><%= data.addictive_comment %></div>
+                        </div>
+                        <div class="flex items-start mt-2">
+                            <div style="width: 200px; margin-right: 4px;">ประวัติเจ็บป่วยในครอบครัวที่เกี่ยวข้อง : </div>
+                            <div class="flex flex-col items-center gap-3" style="margin-right: 12px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.family_history === '2' ? 'checked' : '' %>>
+                                    <span>ไม่มี</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.family_history === '1' ? 'checked' : '' %>>
+                                    <span>มี</span>
+                                </label>
+                            </div>
+                            <div class="mt-5" style="margin-left: -100px; width: 90px; border-bottom: 1px solid black; margin-top: 4px;"><%= data.family_comment %></div>
+                        </div>
+                        <div class="flex items-start mt-2">
+                            <div style="width: 130px; margin-right: 4px;">ความพร้อมของผู้ดูแลหลัก : </div>
+                            <div class="flex flex-col items-center gap-3" style="margin-right: 12px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.caretaker_readiness === '1' ? 'checked' : '' %>>
+                                    <span>ไม่มี</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.caretaker_readiness === '2' ? 'checked' : '' %>>
+                                    <span>มี</span>
+                                </label>
+                            </div>
+                            <div class="mt-5" style="margin-left: -100px; width: 150px; border-bottom: 1px solid black; margin-top: 4px;"><%= data.caretaker_readiness_comment %></div>
+                        </div>
+                    </div>
+                    
+                    <!--ฝั่งขวา -->
+                    <div class="text-lg ml-3">
+                        <div class="flex items-start">
+                            <div style="width: 170px; margin-right: 4px;">
+                                ความสามารถการดำรงชีวิตอิสระ :
+                            </div>
+                            <div class="grid grid-cols-2">
+                                <label class="flex items-center gap-1">
+                                <input type="checkbox" style="width: 16px; height: 16px;" 
+                                        <%= data.living_ability === '1' ? 'checked' : '' %>>
+                                <span>ได้เอง</span>
+                                </label>
+                                <label class="flex items-center gap-1">
+                                <input type="checkbox" style="width: 16px; height: 16px;" 
+                                        <%= data.living_ability === '2' ? 'checked' : '' %>>
+                                <span>ได้เป็นส่วนใหญ่</span>
+                                </label>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2" style="margin-left: 166px;">
+                            <label class="flex items-center gap-1">
+                            <input type="checkbox" style="width: 16px; height: 16px;" 
+                                    <%= data.living_ability === '3' ? 'checked' : '' %>>
+                            <span>ได้บางเวลา</span>
+                            </label>
+                            <label class="flex items-center gap-1">
+                            <input type="checkbox" style="width: 16px; height: 16px;" 
+                                    <%= data.living_ability === '4' ? 'checked' : '' %>>
+                            <span>ไม่ได้</span>
+                            </label>
+                        </div>
+
+                        <div class="flex items-start ">
+                            <div style="width: 85px; margin-right: 4px;">การรักษาด้วยยา : </div>
+                            <div class="flex flex-col items-center gap-3" style="margin-right: 12px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.drug_treatment === '1' ? 'checked' : '' %>>
+                                    <span>ไม่มียา</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.drug_treatment === '1' ? 'checked' : '' %>>
+                                    <span>กินยาสม่ำเสมอ</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.drug_treatment === '1' ? 'checked' : '' %>>
+                                    <span>กินยาไม่สม่ำเสมอ</span>
+                                </label>
+                            </div>
+                            <div class="mt-5" style="margin-left: -300px; width: 150px; border-bottom: 1px solid black; margin-top: 4px;"><%= data.drug_treatment_comment %></div>
+                        </div>
+                        <div class="flex items-start ">
+                            <div style="width: 70px; margin-right: 4px;">โรคประจำตัว : </div>
+                            <div class="flex flex-col items-center gap-3" style="margin-right: 12px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.congenital_disease === '1' ? 'checked' : '' %>>
+                                    <span>ไม่มี</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.congenital_disease === '2' ? 'checked' : '' %>>
+                                    <span>มี</span>
+                                </label>
+                            </div>
+                            <div style="margin-left: 5px; width: 150px; border-bottom: 1px solid black; "> <%= data.congenital_disease_comment %></div>
+                        </div>
+                        <div class="flex items-start mt-2">
+                            <div style="width: 160px; margin-right: 4px;">ประวัติแพ้ยา/อาหาร/สารเคมี : </div>
+                            <div class="flex flex-col items-center gap-3" style="margin-right: 12px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.allergic_history === '1' ? 'checked' : '' %>>
+                                    <span>ไม่มี</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.allergic_history === '2' ? 'checked' : '' %>>
+                                    <span>ไม่ทราบ</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.allergic_history === '2' ? 'checked' : '' %>>
+                                    <span>มี</span>
+                                </label>
+                            </div>
+                            <div class="mt-5" style="margin-left: -200px; width: 180px; border-bottom: 1px solid black; margin-top: 4px;"> <%= data.allergic_comment %></div>
+                        </div>
+                        <div class="flex items-start mt-2">
+                            <div style="width: 100px; margin-right: 4px;">ประวัติประจำเดือน : </div>
+                            <div class="flex flex-col items-center gap-3" style="margin-right: 12px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.period_history === '1' ? 'checked' : '' %>>
+                                    <span>ไม่มี</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.period_history === '2' ? 'checked' : '' %>>
+                                    <span>มี LMP</span>
+                                </label>
+                            </div>
+                            <div class="mt-5" style="margin-left: -150px; width: 180px; border-bottom: 1px solid black; margin-top: 4px;"> <%= data.period_comment %></div>
+                        </div>
+                        <div class="flex items-start mt-2">
+                            <div style="width: 150px; margin-right: 4px;">ประวัติเจ็บป่วยของผู้ดูแลหลัก : </div>
+                            <div class="flex flex-col items-center gap-3" style="margin-right: 12px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.caretaker_health === '1' ? 'checked' : '' %>>
+                                    <span>ไม่มี</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.caretaker_health === '2' ? 'checked' : '' %>>
+                                    <span>มี</span>
+                                </label>
+                            </div>
+                            <div class="mt-5" style="margin-left: -100px; width: 180px; border-bottom: 1px solid black; margin-top: 4px;"> <%= data.caretaker_health_comment %></div>
+                        </div>
+                        <div class="flex items-start mt-2">
+                            <div style="width: 190px; margin-right: 4px;">Personal/Social/School History : </div>
+                            <div class="flex flex-col items-center gap-3" style="margin-right: 12px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.social_history === '1' ? 'checked' : '' %>>
+                                    <span>ไม่มี</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.social_history === '2' ? 'checked' : '' %>>
+                                    <span>มี</span>
+                                </label>
+                            </div>
+                            <div class="mt-5" style="margin-left: -100px; width: 150px; border-bottom: 1px solid black; margin-top: 4px;"> <%= data.social_comment %></div>
+                        </div>
                     </div>
                 </div>
             </div>
+            <div class="mt-2 text-lg w-full mr-1 text-right">
+                ผู้บันทึก (ก่อนพบแพทย์) : <%= data.chief_complaint %>
+            </div>
+
+            <div class="grid w-full mt-3 text-lg">
+                <!-- การพยาบาลในระยะหลังตรวจการรักษา -->
+                <div class="col-12 font-bold mt-3">
+                    การพยาบาลในระยะหลังตรวจการรักษา
+                    <div style="border-bottom: 0.5px solid black; flex-grow: 1;"></div>
+                    <div class="mt-2" style="width: 190px; margin-right: 4px;">Focus ปัญหาทางการพยาบาล : </div>
+
+                    <!--ฝั่งซ้าย -->
+                    <div class="grid grid-cols-2 gap-2 text-lg">
+                        <div class="mt-1 text-lg ml-2">
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>ซนอยู่ไม่นิ่ง รอคอยไม่ค่อยได้</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>บกพร่องเรื่องการเรียนรู้ และปัญหาพฤติกรรม</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>พัฒนาการล่าช้า ไม่สมวัย เนื่องจากพยาธิสภาพของโรค</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>ซนอยู่ไม่นิ่ง สมาธิสั้น</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>บกพร่องการพูดสื่อสาร เนื่องจากพัฒนาการล่าช้า</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>เรียนรู้ช้า ไม่มีสมาธิในการเรียน</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>บกพร่องด้านการใช้ภาษาและการเข้าใจภาษา เนื่องจากพูดช้า พูดเป็นคำๆได้นานๆครั้ง</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>บกพร่องด้านการสื่อสาร เนื่องจากพยาธิสภาพของโรค</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>บกพร่องด้านการเรียนรู้ เนื่องจากขาดสมาธิ</span>
+                            </label>
+                        </div>
+                        
+                        <!--ฝั่งขวา -->
+                        <div class="mt-1 text-lg ml-2">
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>ผู้ปกครองมีความเครียด</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>บกพร่องด้านการเรียนรู้ เนื่องจากอยู่ไม่นิ่ง สมาธิสั้น</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>บกพร่องด้านการเรียนรู้ เนื่องจากพยาธิสภาพของโรค</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>บกพร่องด้านการจัดดารอารมณ์ เนื่องจากมีภาวะซึมเศร้า</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>ซนไม่นิ่ง</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>ซนไม่นิ่ง ไม่มีสมาธิในการเรียน</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>บกพร่องด้านการใช้ภาษา เนื่องจากพูดช้า พูดเป็นคำไม่ค่อยได้ </span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>พัฒนาการล่าช้า</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
+                                <span>อื่นๆ</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 </body>

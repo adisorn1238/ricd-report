@@ -34,4 +34,13 @@ export class ReportController {
     const Result = await this.reportService.reportDocter(body);
     res.status(HttpStatus.OK).send(Result)
   }
+
+  //visitjhos
+  @Header('Content-Type', 'application/pdf')
+  @Header('Content-Disposition', 'attachment')
+  @Post('visitjhos')
+  async reportVisitjhos(@Body() body: ReportTestingDto, @Res() res: Response) {
+    const Result = await this.reportService.reportVisitjhos(body);
+    res.status(HttpStatus.OK).send(Result)
+  }
 }
