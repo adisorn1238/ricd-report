@@ -659,10 +659,145 @@
                             <label class="flex items-center" style="min-height: 24px;">
                                 <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.focus === '1' ? 'checked' : '' %>>
                                 <span>อื่นๆ</span>
+                                <div style="border-bottom: 0.3pt solid black; width: 220px; margin-top: 4px; text-align: center;"></div>
                             </label>
                         </div>
                     </div>
+
+                    <!--ถึงตรงนี้-->
+                    <div class="mt-4" style="width: 190px; margin-right: 4px;">Assessment : </div>
+                    <div class="grid grid-cols-2 text-lg">
+                        <!--ฝั่งซ้าย -->
+                        <div class="col-6 mt-1 text-lg">
+                            S : <%= data.assessment_s %>
+                        </div>
+                        <!--ฝั่งขวา -->
+                        <div class="col-6 mt-1 text-lg">
+                            O : <%= data.assessment_o %>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span>การปฏิบัติตามแผนการรักษาครั้งก่อน :</span>
+                        <label class="flex items-center" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px"
+                            <%= data.treatment_followup === '1' ? 'checked' : '' %>>
+                            <span>ไม่มีข้อมูล</span>
+                        </label>
+
+                        <label class="flex items-center" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px"
+                            <%= data.treatment_followup === '2' ? 'checked' : '' %>>
+                            <span>ปฏิบัติ</span>
+                        </label>
+
+                        <label class="flex items-center" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px"
+                            <%= data.treatment_followup === '3' ? 'checked' : '' %>>
+                            <span>ไม่ปฏิบัติ</span>
+                        </label>
+                        <div style="border-bottom: 0.3pt solid black; width: 250px ; margin-top: 4px; text-align: center;"><%= data.treatment_followup_note %></div>
+                    </div>
+
+                    <div class="mt-2" style="width: 190px; margin-right: 4px;">กิจกรรมการพยาบาล : </div>
+                    <!--ฝั่งซ้าย -->
+                    <div class="grid grid-cols-2 text-lg">
+                        <div class="mt-1 text-lg col-7">
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.nurse_act_review_plan  === '1' ? 'checked' : '' %>>
+                                <span>ทบทวนแผนการรักษา</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.nurse_act_information  === '1' ? 'checked' : '' %>>
+                                <span>ให้ข้อมูล/คำแนะนำ เช่น</span>
+                            </label>
+                            <div class="mt-1 text-lg ml-3">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.nurse_act === '1' ? 'checked' : '' %>>
+                                    <span>เรื่องยา (เช่น การรับประทานยาต่อเนื่อง การสังเกตอาการข้างเคียง ฯลฯ)</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.nurse_act2 === '1' ? 'checked' : '' %>>
+                                    <span>ขั้นตอนการรับบริการครั้งต่อไป (เช่น การมารับยาต่อเนื่อง การมาพบแพทย์ตามนัด ฯลฯ)</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.nurse_act3 === '1' ? 'checked' : '' %>>
+                                    <span>เรื่องโรคแลการดูแล</span>
+                                    <div style="border-bottom: 0.3pt solid black; width: 220px; margin-top: 4px; text-align: center;"><%= data.nurse_act_counseling %></div>
+                                </label>
+                                
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.nurse_act4 === '1' ? 'checked' : '' %>>
+                                    <span>การใช้สิทธิรักษา</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.nurse_act5 === '1' ? 'checked' : '' %>>
+                                    <span>หัตถการ</span>
+                                    <div style="border-bottom: 0.3pt solid black; width: 220px; margin-top: 4px; text-align: center;"><%= data.nurse_act5_procedure %></div>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.nurse_act6 === '1' ? 'checked' : '' %>>
+                                    <span>อื่นๆ</span>
+                                    <div style="border-bottom: 0.3pt solid black; width: 220px; margin-top: 4px; text-align: center;"><%= data.nurse_act6_other %></div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!--ฝั่งขวา -->
+                        <div class="mt-1 text-lg col-5">
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.plan_with_patient === '1' ? 'checked' : '' %>>
+                                <span>วางแผนการพยาบาลร่วมมือกับผู้ป่วยและผู้ปกครอง</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.coordinate_other_units === '1' ? 'checked' : '' %>>
+                                <span>ประสานหน่วยงานอื่นๆ (ในวัน)</span>
+                            </label>
+                            <div class="mt-1 text-lg ml-3">
+                                <label class="flex items-center gap-2" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.coordinate_training === '1' ? 'checked' : '' %>>
+                                    <span>ได้ฝึก</span>
+
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.coordinate_no_training === '1' ? 'checked' : '' %>>
+                                    <span>ไม่ได้ฝึก</span>
+                                    <div style="border-bottom: 0.3pt solid black; width: 120px; margin-top: 4px; text-align: center;"><%= data.nurse_act_coordinate %></div>
+                                </label>
+                            </div>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.nurse_checking_act_other === '1' ? 'checked' : '' %>>
+                                <span>กิจกรรมอื่นๆ</span>
+                                <div style="border-bottom: 0.3pt solid black; width: 180px; margin-top: 4px; text-align: center;"><%= data.nurse_act_other %></div>
+                            </label>
+                        </div>
+                    </div>  
+                    
+                    <div class="grid grid-cols-2 text-lg">
+                        <!--การประเมินผล -->
+                        <div class="col-5 mt-1 text-lg">
+                            <div class="flex items-center gap-2">
+                                <span>การประเมินผล :</span>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.patient_acknowledge === '1' ? 'checked' : '' %>>
+                                    <span>ผู้ป่วยรับทราบ</span>
+                                </label>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.relative_acknowledge === '1' ? 'checked' : '' %>>
+                                    <span>ญาติรับทราบ</span>
+                                </label>
+                            </div>
+                            <div class="mt-2" style="margin-left: 85px;">
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.both_acknowledge === '1' ? 'checked' : '' %>>
+                                    <span>ผู้ป่วยและญาติรับทราบ</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!--ผู้ปกครองมีความรู้ความเข้าใจเกี่ยวกับการเจ็บป่วยและการดูแลเด็ก -->
+                        <div class="col-7 mt-1 text-lg">ผู้ปกครองมีความรู้ความเข้าใจเกี่ยวกับการเจ็บป่วยและการดูแลเด็ก :</div>
+
+                    </div>
                 </div>
+                
             </div>
 
         </div>
