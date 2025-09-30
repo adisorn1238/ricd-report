@@ -571,7 +571,7 @@
                 </div>
             </div>
             <div class="mt-2 text-lg w-full mr-1 text-right">
-                ผู้บันทึก (ก่อนพบแพทย์) : <%= data.chief_complaint %>
+                ผู้บันทึก (ก่อนพบแพทย์) : <%= data.recorder_name %>
             </div>
 
             <div class="grid w-full mt-3 text-lg">
@@ -776,30 +776,119 @@
                             <div class="flex items-center gap-2">
                                 <span>การประเมินผล :</span>
                                 <label class="flex items-center" style="min-height: 24px;">
-                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.patient_acknowledge === '1' ? 'checked' : '' %>>
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.assessment_record === '1' ? 'checked' : '' %>>
                                     <span>ผู้ป่วยรับทราบ</span>
                                 </label>
                                 <label class="flex items-center" style="min-height: 24px;">
-                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.relative_acknowledge === '1' ? 'checked' : '' %>>
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.assessment_record === '2' ? 'checked' : '' %>>
                                     <span>ญาติรับทราบ</span>
                                 </label>
                             </div>
                             <div class="mt-2" style="margin-left: 85px;">
                                 <label class="flex items-center" style="min-height: 24px;">
-                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.both_acknowledge === '1' ? 'checked' : '' %>>
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.assessment_record === '3' ? 'checked' : '' %>>
                                     <span>ผู้ป่วยและญาติรับทราบ</span>
                                 </label>
                             </div>
                         </div>
 
                         <!--ผู้ปกครองมีความรู้ความเข้าใจเกี่ยวกับการเจ็บป่วยและการดูแลเด็ก -->
-                        <div class="col-7 mt-1 text-lg">ผู้ปกครองมีความรู้ความเข้าใจเกี่ยวกับการเจ็บป่วยและการดูแลเด็ก :</div>
+                        <div class="col-7 mt-1 text-lg">
+                            <div class="flex items-center gap-2">
+                                <span>ผู้ปกครองมีความรู้ความเข้าใจเกี่ยวกับการเจ็บป่วยและการดูแลเด็ก :</span>
+                                <label class="flex items-center" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.assessment_record_other === '1' ? 'checked' : '' %>>
+                                    <span>ผ่านตามเกณฑ์</span>
+                                </label>
+                            </div>
+                            <label class="flex items-center" style="min-height: 24px; margin-left: 324px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.assessment_record_other === '1' ? 'checked' : '' %>>
+                                <span>ไม่ผ่าน</span>
+                            </label>
+                            <div style="border-bottom: 0.3pt solid black; width: 70px; margin-left: 325px; margin-top: 15px; text-align: center;"><%= data.assessment_record_comment	 %></div>
+                        </div>
+                    </div>
+                    <div class="mt-1 text-lg">การวางแผนดูแลต่อเนื่อง : <%= data.assessment_s %></div>
+                    <div class="mt-2" style="width: 190px; margin-right: 4px;">การจำหน่าย : </div>
+                    <!--ฝั่งซ้าย -->
+                    <div class="grid grid-cols-2 text-lg">
+                        <div class="mt-1 text-lg col-7">
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.service_planner  === '1' ? 'checked' : '' %>>
+                                <span>กลับ้าน</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.service_planner  === '2' ? 'checked' : '' %>>
+                                <span>Admit</span>
+                                <div style="border-bottom: 0.3pt solid black; width: 220px; margin-top: 4px; text-align: center;"><%= data.admit_comment %></div>
+                            </label>
+                        </div>
+                        
+                        <!--ฝั่งขวา -->
+                        <div class="mt-1 text-lg col-5">
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.service_planner === '3' ? 'checked' : '' %>>
+                                <span>ไม่สมัครใจรับบริการต่อ</span>
+                            </label>
+                            <label class="flex items-center" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.service_planner === '4' ? 'checked' : '' %>>
+                                <span>Refer</span>
+                            </label>
+                            <div class="mt-1 text-lg ml-3">
+                                <label class="flex items-center gap-1" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.refer_hospital === '1' ? 'checked' : '' %>>
+                                    <span>ทางกาย</span>
 
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.refer_hospital === '2' ? 'checked' : '' %>>
+                                    <span>ทางจิต</span>
+
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.refer_hospital === '3' ? 'checked' : '' %>>
+                                    <span>Refer รับยา รพ. ใกล้บ้าน</span>
+                                </label>
+                                <label class="flex items-center gap-1" style="min-height: 24px;">
+                                    <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.refer_hospital === '4' ? 'checked' : '' %>>
+                                    <span>D/C สู่เครือข่าย</span>
+                                </label>
+                            </div>
+                            <label class="flex items-center" style="min-height: 24px; margin-left: 23px;">
+                                <span>รพ.</span>
+                                <div style="border-bottom: 0.3pt solid black; width: 90px; margin-top: 4px; text-align: center;"><%= data.refer_hospital_name %></div>
+
+                                <span>เวลา</span>
+                                <div style="border-bottom: 0.3pt solid black; width: 90px; margin-top: 4px; text-align: center;"><%= data.refer_time %></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mt-2" style="width: 190px; margin-right: 4px;">การนัดครั้งต่อไป : </div>
+                    <div class="mt-1 text-lg">
+                        <label class="flex items-center" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.meeting_history === '0' ? 'checked' : '' %>>
+                            <span>ไม่นัด</span>
+                        </label>
+                        <label class="flex items-center" style="min-height: 24px;">
+                            <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.meeting_history === '1' ? 'checked' : '' %>>
+                            <span>นัด</span>
+                        </label>
+                        <div class="mt-1 text-lg ml-5">
+                            <label class="flex items-center gap-1" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.meeting_drug === '1' ? 'checked' : '' %>>
+                                <span>นัดรับยาเดิม</span>
+                                <div style="border-bottom: 0.3pt solid black; width: 330px; margin-top: 4px; text-align: center;"><%= data.meeting_drug_txt %></div>
+                            </label>
+
+                            <label class="flex items-center gap-1" style="min-height: 24px;">
+                                <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px" <%= data.meeting_doctor === '1' ? 'checked' : '' %>>
+                                <span>นัดพบแพทย์</span>
+                                <div style="border-bottom: 0.3pt solid black; width: 330px; margin-top: 4px; text-align: center;"><%= data.txt_manage_care_follow %></div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="mt-2 text-lg w-full mr-1 text-right">
+                        ผู้บันทึก (หลังพบแพทย์) : <%= data.recorder2_name %>
                     </div>
                 </div>
-                
             </div>
-
         </div>
     </div>
 </body>

@@ -26,12 +26,12 @@ export class ReportController {
     res.status(HttpStatus.OK).send(Result)
   }
 
-  //Docter Record
+  //Doctor Record
   @Header('Content-Type', 'application/pdf')
   @Header('Content-Disposition', 'attachment')
-  @Post('docter')
-  async reportDocter(@Body() body: ReportTestingDto, @Res() res: Response) {
-    const Result = await this.reportService.reportDocter(body);
+  @Post('doctor')
+  async reportDoctor(@Body() body: ReportTestingDto, @Res() res: Response) {
+    const Result = await this.reportService.reportDoctor(body);
     res.status(HttpStatus.OK).send(Result)
   }
 

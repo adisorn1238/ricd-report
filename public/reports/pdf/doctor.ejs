@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/th-sarabunpsk">
+    <link rel="stylesheet" href="https://unpkg.com/primeflex@^3/primeflex.css">
+</head>
+
+<body>
+    <div style="font-family: 'TH SarabunPSK', sans-serif !important; position: relative;">
+        <img src="https://chomphunutdocumentary.wordpress.com/wp-content/uploads/2018/11/e0b884e0b8a3e0b8b8e0b891e0b89ee0b988e0b8b2e0b8abe0b98c-e0b8a3e0b8b2e0b88ae0b881e0b8b2e0b8a3e0b983e0b899e0b89be0b8a3e0b8b0e0b980e0b897.png" alt="" width="60px" style="position: absolute; top: 0; left: 0;" />
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding-top: 30px;">
+            <div class="w-full text-center font-bold text-lg">แบบบันทึกเวชรเบียนผู้ป่วยนอก ครั้งรอง (สำหรับแพทย์)</div>
+            <div class="grid w-full mt-3 text-lg">
+                <!-- ข้อมูลผู้ป่วย -->
+                <div class="col-12 font-bold">
+                    ข้อมูลผู้ป่วย
+                    <div style="border-bottom: 0.5px solid black; flex-grow: 1;"></div>
+                </div>
+                <div class="col-4"><b>วันที่รับบริการ</b>
+                    <%= data.date %>
+                </div>
+                <div class="col-3"><b>ชื่อ-สกุล</b>
+                    <%= data.name %>
+                </div>
+                <div class="col-3"><b>อายุ</b>
+                    <%= data.age %>
+                </div>
+                <div class="col-2"><b>HN</b>
+                    <%= data.HN %>
+                </div>
+
+                <!-- การตรวจรักษาของแพทย์ -->
+                <div class="col-12">
+                    <b>การตรวจรักษาของแพทย์</b>
+                    <div style="border-bottom: 0.5px solid black; flex-grow: 1;"></div>
+                </div>
+                <!--Chief Complaint -->
+                <div class="ml-2 text-lg"><span>Chief Complaint : </span><%= data.assessment_s %></div>
+                <!--Present Illness -->
+                <div class="ml-2 text-lg" style="width: 100%; margin-right: 4px;">Present Illness : </div>
+                <div class="ml-2 text-lg" style="width: 100%; margin-top: 4px; text-align: left;"><%= data.important_symptom %></div>
+
+            </div>
+            
+        </div>
+    </div>
+</body>
+
+</html>

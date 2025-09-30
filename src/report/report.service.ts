@@ -34,10 +34,10 @@ export class ReportService {
     return _Result
   }
 
-  //Docter Record
-  async reportDocter(body: ReportTestingDto) {
+  //Doctor Record
+  async reportDoctor(body: ReportTestingDto) {
     if (body == null) throw new HttpException(`ERROR: [ NO DATA ]`, HttpStatus.NOT_FOUND)
-    const _Result = await this.GennarateReport(body, "docter")
+    const _Result = await this.GennarateReport(body, "doctor")
     return _Result
   }
 
