@@ -22,10 +22,10 @@
                     <div style="border-bottom: 0.5px solid black; flex-grow: 1;"></div>
                 </div>
                 <div class="col-4"><b>วันที่รับบริการ</b>
-                    <%= data.date %>
+                    <%= data.doctor_daterecord %>
                 </div>
                 <div class="col-3"><b>ชื่อ-สกุล</b>
-                    <%= data.name %>
+                    <%= data.recorder_name %>
                 </div>
                 <div class="col-3"><b>อายุ</b>
                     <%= data.age %>
@@ -40,13 +40,253 @@
                     <div style="border-bottom: 0.5px solid black; flex-grow: 1;"></div>
                 </div>
                 <!--Chief Complaint -->
-                <div class="ml-2 text-lg"><span>Chief Complaint : </span><%= data.assessment_s %></div>
+                <div class="ml-2 text-lg" style="word-break: break-word;"><span>Chief Complaint : </span><%= data.doctor_cc %></div>
                 <!--Present Illness -->
                 <div class="ml-2 text-lg" style="width: 100%; margin-right: 4px;">Present Illness : </div>
-                <div class="ml-2 text-lg" style="width: 100%; margin-top: 4px; text-align: left;"><%= data.important_symptom %></div>
+                <div class="ml-2 text-lg" style="width: 100%; margin-top: -2px; text-align: left; word-break: break-word;"><%= data.doctor_pi %></div>
 
+                <!--การตรวจร่างกายและการตรวจสภาพจิต-->
+                <div class="col-12 grid">
+                    <div class="col-6 font-bold">การตรวจร่างกาย</div>
+                    <div class="col-6 font-bold">การตรวจสภาพจิต</div>
+                    <div class="ml-2 col-12" style="border-bottom: 1px solid black; margin-bottom: 2px; margin-top: -60px;"></div>
+
+                    <!-- ฝั่งซ้าย การตรวจร่างกาย -->
+                    <div class="col-6 ">
+                        <div class="mb-2">GA :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_ga === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_ga === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; margin-left: 30px; width: 75% ; margin-top: 10px; text-align: center;"><%= data.doctor_t_ga_no %></div>
+                        </div>
+
+                        <div class="mb-2">HEENT :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_heent === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_heent === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 75% ; margin-left: 48px; margin-top: 10px; text-align: center;"><%= data.doctor_t_heent_no %></div>
+                        </div>
+
+                        <div class="mb-2">Respiratory :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_respiratory === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_respiratory === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 75% ; margin-left: 70px; margin-top: 10px; text-align: center;"><%= data.doctor_t_respiratory_no %></div>
+                        </div>
+
+                        <div class="mb-2">Cardio-Vascular :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_vascuiar === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_vascuiar === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 70% ; margin-left: 90px; margin-top: 10px; text-align: center;"><%= data.doctor_t_vascuiar_no %></div>
+                        </div>
+
+                        <div class="mb-2">Abdomen :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_abdomen === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_abdomen === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 75% ; margin-left: 67px; margin-top: 10px; text-align: center;"><%= data.doctor_t_abdomen_no %></div>
+                        </div>
+
+                        <div class="mb-2">Extremities :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_extremities === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_extremities === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 75% ; margin-left: 67px; margin-top: 10px; text-align: center;"><%= data.doctor_t_extremities_no %></div>
+                        </div>
+
+                        <div class="mb-2">Neuro sign :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_neuro === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_body_neuro === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 75% ; margin-left: 67px; margin-top: 10px; text-align: center;"><%= data.doctor_t_neuro_no %></div>
+                        </div>
+                    </div>
+
+                    <!-- ฝั่งขวา การตรวจสภาพจิต -->
+                    <div class="col-6">
+                        <div class="mb-2">GM/FM Psychomotor :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_psychomotor === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_psychomotor === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 60% ; margin-left: 130px; margin-top: 10px; text-align: center;"><%= data.doctor_txt_psychomotor_no %></div>
+                        </div>
+
+                        <div class="mb-2">RL/EL speech :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_speech === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_speech === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 65% ; margin-left: 85px; margin-top: 10px; text-align: center;"><%= data.	doctor_txt_speech_no %></div>
+                        </div>
+
+                        <div class="mb-2">PS/Play/Social Relationship :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_relationship === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_relationship === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 55% ; margin-left: 160px; margin-top: 10px; text-align: center;"><%= data.doctor_txt_relationship_no %></div>
+                        </div>
+
+                        <div class="mb-2">Thought/Perception :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_perception === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_perception === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 60% ; margin-left: 120px; margin-top: 10px; text-align: center;"><%= data.doctor_txt_perception_no %></div>
+                        </div>
+
+                        <div class="mb-2">Attention/Cognition :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_attention === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_attention === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 60% ; margin-left: 120px; margin-top: 10px; text-align: center;"><%= data.doctor_txt_attention_no %></div>
+                        </div>
+
+                        <div class="mb-2">Mood/Affect :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_mood === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_mood === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 70% ; margin-left: 85px; margin-top: 10px; text-align: center;"><%= data.doctor_txt_mood_no %></div>
+                        </div>
+
+                        <div class="mb-2">Orientation :
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_orientation === '1' ? 'checked' : '' %>> Normal</label>
+                            <label><input type="checkbox" style="width:16px; height:16px;"<%= data.doctor_mental_orientation === '2' ? 'checked' : '' %>> Abnormal</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 70% ; margin-left: 75px; margin-top: 10px; text-align: center;"><%= data.doctor_txt_orientation_no %></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6"><b>PDx :</b><%= data.doctor_pdx %></div>
+                <div class="col-3"><b>CGI-S :</b><%= data.doctor_pdx_s %></div>
+                <div class="col-3"><b>CGI-I :</b><%= data.doctor_pdx_i %></div>
+
+                <div class="col-6"><b>Other Dx1 :</b><%= data.doctor_t_other_01 %></div>
+                <div class="col-6"><b>Other Dx2 :</b><%= data.doctor_t_other_02 %></div>
+                <div class="col-6"><b>Other Dx3 :</b><%= data.doctor_t_other_03 %></div>
+                <div class="col-6"><b>Other Dx4 :</b><%= data.doctor_t_other_04 %></div>
+                <div class="col-6"><b>Other Dx5 :</b><%= data.doctor_t_other_05 %></div>
+                <div class="col-6"><b>Other Dx6 :</b><%= data.doctor_t_other_06 %></div>
+
+                <div class="ml-2 flex items-center gap-2">
+                    <span>Advice :</span>
+                    <label class="flex items-center" style="min-height: 24px;">
+                        <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px"
+                        <%= data.doctor_advice === '1' ? 'checked' : '' %>>
+                        <span>แผนการตรวจประเมิน</span>
+                    </label>
+
+                    <label class="flex items-center" style="min-height: 24px;">
+                        <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px"
+                        <%= data.doctor_advice === '2' ? 'checked' : '' %>>
+                        <span>ความรู้เรื่องโรคและแผนการรักษา</span>
+                    </label>
+
+                    <label class="flex items-center" style="min-height: 24px;">
+                        <input type="checkbox" style="width: 16px; height: 16px; margin-right: 4px"
+                        <%= data.doctor_advice === '3' ? 'checked' : '' %>>
+                        <span>แนะนำการรักษาด้วยยา</span>
+                    </label>
+                </div>
+                <div class="ml-2 w-full"><b>Other :</b><%= data.doctor_txt_advice_other %></div>
+
+                <div class="col-12 flex items-center flex-wrap gap-2">
+                    <b>Investigation :</b>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_ados === '1' ? 'checked' : '' %>> ADOS</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_iq === '2' ? 'checked' : '' %>> IQ Test.</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_kabc === '3' ? 'checked' : '' %>> K-ABC</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_pddsq === '4' ? 'checked' : '' %>> PDDSQ</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_s41 === '5' ? 'checked' : '' %>> SNAP IV ครู</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_s42 === '6' ? 'checked' : '' %>> SNAP IV ผู้ปกครอง</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;"> School report</label>
+                    <div class="col-11 flex items-center flex-wrap gap-2" style="margin-left: 75px; margin-top: -15px;">
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_s === '7' ? 'checked' : '' %>> TDAS</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_tdis === '8' ? 'checked' : '' %>> TDSI</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_wt === '9' ? 'checked' : '' %>> WASI-T</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_wisc === '10' ? 'checked' : '' %>> WISC</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_wrat === '11' ? 'checked' : '' %>> WRAT Test</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_eeg === '12' ? 'checked' : '' %>> EEG</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_mchat === '13' ? 'checked' : '' %>> M-CHAT</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_lx_hsn === '14' ? 'checked' : '' %>> Hearing Screening (OAEs)</label>
+                    </div>
+                    <div class="w-full" style="margin-top: -15px;"><b>Other :</b><%= data.doctor_txt_advice_other %></div>
+                </div>
+
+                <div class="col-12 flex items-center flex-wrap gap-2">
+                    <b>Treatment :</b>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_dp === '1' ? 'checked' : '' %>> Development Program</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_ot === '2' ? 'checked' : '' %>> Occupational Therapy</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_st === '3' ? 'checked' : '' %>> Speech Therapy</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_dmtp === '4' ? 'checked' : '' %>> Drama therapy</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_mstp === '5' ? 'checked' : '' %>> Music therapy</label>
+                    <div class="col-11 flex items-center flex-wrap gap-2" style="margin-left: 63px; margin-top: -15px;">
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_atp === '6' ? 'checked' : '' %>> Art therapy</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_pt === '7' ? 'checked' : '' %>> Physical Therapy</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_bm === '8' ? 'checked' : '' %>> Behavior Modification</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_sped === '9' ? 'checked' : '' %>> Special Education</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_massage === '10' ? 'checked' : '' %>> นวดไทย</label>
+                    </div>
+                    <div class="col-11 flex items-center flex-wrap gap-2" style="margin-left: 63px; margin-top: -23px;">
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_pmt === '11' ? 'checked' : '' %>> Parent Management Training</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_artthecopy === '12' ? 'checked' : '' %>> Social Skill Training Group</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_aac === '13' ? 'checked' : '' %>> AAC</label>
+                        <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_pecs === '14' ? 'checked' : '' %>> PECS</label>
+                    </div>
+                    <div class="w-full" style="margin-top: -15px;"><b>Other :</b><%= data.doctor_rx_other %></div>
+                </div>
+
+                <div class="col-12 flex items-center flex-wrap gap-2">
+                    <b>ให้คำปรึกษา :</b>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_family === '1' ? 'checked' : '' %>> Family Couseling/Therapy</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_psychotherapy === '2' ? 'checked' : '' %>> จิตบำบัดและให้คำปรึกษา</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_rx_behavior === '3' ? 'checked' : '' %>> ปรับพฤติกรรมและให้คำปรึกษา</label>
+                    <div class="w-full" style="margin-top: -10px;"><b>Other :</b><%= data.doctor_txt_rx_other %></div>
+                </div>
+
+                <div class="col-12 flex items-center flex-wrap gap-2">
+                    <b>เอกสาร :</b>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_document_status_1 === '1' ? 'checked' : '' %>> ใบรับรองแพทย์</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_document_status_2 === '2' ? 'checked' : '' %>> ใบรับรองคนพิการ</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_document_status_3 === '3' ? 'checked' : '' %>> ใบรับรอง ท.74</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_document_status_4 === '4' ? 'checked' : '' %>> ประวัติรักษา</label>
+                    <label class="flex items-center gap-1"><input type="checkbox" style="width:16px; height:16px;" <%= data.doctor_document_status_5 === '5' ? 'checked' : '' %>> ใบ Refer</label>
+                    <div class="w-full" style="margin-top: -10px;"><b>Other :</b><%= data.doctor_document_other %></div>
+                </div>
+                
+                <div class="col-12 mt-3 ">
+                    <b>การจ่ายยา</b>
+                    <div style="border-bottom: 0.5px solid black; flex-grow: 1;"></div>
+                    <!-- ตารางการจ่ายยา -->
+                    <table border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse: collapse; text-align:center;" class="mt-2">
+                        <thead>
+                            <tr>
+                            <th style="width:5%;">ลำดับ</th>
+                            <th style="width:35%;">รายการยา</th>
+                            <th style="width:20%;">จำนวน / ราคาต่อหน่วย</th>
+                            <th style="width:40%;">วิธีการใช้ยา</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- ลำดับ/รายการ -->
+                            <tr>
+                                <td>1</td>                              <!-- ลำดับ -->    
+                                <td style="text-align:left;"></td>      <!-- รายการ -->
+                                <td></td>                               <!-- จำนวน / ราคาต่อหน่วย -->
+                                <td style="text-align:left;"></td>      <!-- วิธการใช้ยา -->
+                            </tr>
+
+                            <tr>
+                                <td>2</td>                              <!-- ลำดับ -->    
+                                <td style="text-align:left;"></td>      <!-- รายการ -->
+                                <td></td>                               <!-- จำนวน / ราคาต่อหน่วย -->
+                                <td style="text-align:left;"></td>      <!-- วิธการใช้ยา -->
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- แผนการดูแลต่อเนื่อง -->
+                    <div style="margin-top: 20px;">
+                        <b>การวางแผนการดูแลต่อเนื่อง/ติดตาม</b>
+                        <div style="border-bottom: 0.5px solid black; flex-grow: 1;"></div>
+                        <div style="margin-top: 8px; display:flex; gap:15px; flex-wrap:wrap;">
+                            <label><input type="checkbox" <%= data.doctor_follow_manage === '1' ? 'checked' : '' %>> F/U</label>
+                            <label><input type="checkbox" <%= data.doctor_follow_manage === '2' ? 'checked' : '' %>> Admit</label>
+                            <label><input type="checkbox" <%= data.doctor_follow_manage === '3' ? 'checked' : '' %>> D/C case</label>
+                            <label><input type="checkbox" <%= data.doctor_follow_manage === '4' ? 'checked' : '' %>> Refer</label>
+                            <label><input type="checkbox" <%= data.doctor_follow_manage === '5' ? 'checked' : '' %>> D/C สู่เครือข่าย</label>
+                            <div style="border-bottom: 0.3pt solid black; width: 60% ; margin-top: 5px; text-align: center;"><%= data.mental_other_txt %></div>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-lg w-full mr-1 text-right">
+                        ผู้บันทึก : <%= data.doctor_txt_follow_fu %>
+                    </div>
+                </div>
             </div>
-            
         </div>
     </div>
 </body>
